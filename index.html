@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <title>RSI 每日动态</title>
-<meta name="claude:search" content="递归自我改进（RSI）行业的每日更新网页，也可称为行业日报或赛道追踪器。包含当日要点、行业消息、主要玩家动态和产业链公司动态，用表格和条形图呈现，可按类别、路线、地区和关键词筛选。白底，深蓝与灰色，中文，版式接近研究报告。">
+<meta name="claude:search" content="递归自我改进（RSI）行业的每日更新网页，也可称为行业日报或赛道追踪器。包含当日要点、行业消息、主要玩家动态和产业链公司动态，用表格和条形图呈现，分为可切换的三个界面，可按类别、路线、环节和关键词筛选。白底，深蓝与灰色，中文，版式接近研究报告。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--navy:#051c2c;--blue:#164b8a;--mid:#6f9bd1;--pale:#eaf0f7;--gray:#a7b0ba;--dim:#5b6670;--line:#d5dbe1;--ink:#1b2733}
@@ -11,7 +11,7 @@ body{margin:0;background:#fff;color:var(--ink);font:15px/1.65 Arial,"PingFang SC
 header{background:var(--navy);color:#fff;padding-block:14px;display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline;justify-content:space-between}
 h1{font-size:20px;margin:0}header p{margin:0;font-size:13px;color:#c5d0da}
 nav{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:22px;overflow-x:auto;white-space:nowrap}
-nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;line-height:44px}nav a:hover{color:var(--blue);text-decoration:underline}nav span{color:var(--dim);margin-inline-start:4px}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;line-height:44px}nav a:hover{color:var(--blue)}nav a[aria-current]{color:var(--blue);font-weight:700;box-shadow:inset 0 -3px var(--blue)}[hidden]{display:none!important}#old>summary{font-size:14px;line-height:44px}nav span{color:var(--dim);margin-inline-start:4px}
 section{padding-block:26px 6px}h2{font-size:18px;color:var(--navy);margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--blue)}
 h3{font-size:15px;margin:0 0 4px;color:var(--navy)}.note{font-size:13px;color:var(--dim);margin:6px 0 12px}
 #head{font-weight:700;font-size:16px;margin:0 0 6px}#pts{margin:0;padding-inline-start:1.2em}#pts li{margin-block:3px}
@@ -36,17 +36,18 @@ details{margin-top:4px;font-size:14px}summary{cursor:pointer;color:var(--blue);f
 footer{background:var(--pale);margin-top:30px;padding-block:20px;font-size:13px;color:var(--dim)}footer p{margin:0 0 6px}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}
 table,tbody{display:block}thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding-block:8px}tr.g{padding:0;border:0}td{display:block;border:0;padding:2px 4px}td[data-l]::before{content:attr(data-l)"：";color:var(--dim)}td:empty{display:none}.f button{min-height:40px}}
+@media(max-width:480px){nav{gap:0;justify-content:space-between}nav a{padding-inline:4px}}
 </style></head><body>
 <header class="w"><h1>RSI 每日动态</h1><p id="upd"></p></header>
-<nav class="w"><a href="#today">今日要点</a><a href="#news">行业消息<span id="n1"></span></a><a href="#players">主要玩家<span id="n2"></span></a><a href="#chain">产业链<span id="n3"></span></a></nav>
+<nav class="w"><a href="#news">行业消息<span id="n1"></span></a><a href="#players">主要玩家<span id="n2"></span></a><a href="#chain">产业链<span id="n3"></span></a></nav>
 <main>
-<section id="today" class="w"><h2>今日要点</h2><p id="head"></p><ul id="pts"></ul>
+<div id="v-news"><section class="w" id="today"><h2>今日要点</h2><p id="head"></p><ul id="pts"></ul>
 <div class="two"><div><h3>近30天动态数量（按事件日期）</h3><div class="days" id="days"></div><div class="ax" id="ax"></div><p class="note" id="dn"></p></div>
 <div><h3>近30天消息对各细分行业的影响（条数）</h3><p class="lg"><span><i class="d利好"></i>利好</span><span><i class="d分化"></i>分化</span><span><i class="d承压"></i>承压</span></p><div class="hb" id="segs"></div></div></div></section>
-<section id="news" class="w"><h2>一、行业消息</h2><div class="f" id="fn"></div><table><colgroup><col style="width:9%"><col style="width:57%"><col style="width:26%"><col style="width:8%"></colgroup><thead><tr><th>日期</th><th>消息与解读</th><th>对细分行业格局的影响</th><th>可信度</th></tr></thead><tbody id="tn"></tbody></table><p class="note" id="cn"></p></section>
-<section id="players" class="w"><h2>二、主要玩家动态</h2><div class="f" id="fp"></div><table><colgroup><col style="width:14%"><col style="width:10%"><col style="width:43%"><col style="width:23%"><col style="width:10%"></colgroup><thead><tr><th>公司</th><th>信息日期</th><th>最新动态</th><th>融资及估值</th><th>来源</th></tr></thead><tbody id="tp"></tbody></table>
+<section class="w"><h2>行业消息</h2><div class="f" id="fn"></div><table><colgroup><col style="width:9%"><col style="width:57%"><col style="width:26%"><col style="width:8%"></colgroup><thead><tr><th>日期</th><th>消息与解读</th><th>对细分行业格局的影响</th><th>可信度</th></tr></thead><tbody id="tn"></tbody></table><p class="note" id="cn"></p><details id="old"><summary></summary><table><colgroup><col style="width:9%"><col style="width:57%"><col style="width:26%"><col style="width:8%"></colgroup><thead><tr><th>日期</th><th>消息与解读</th><th>对细分行业格局的影响</th><th>可信度</th></tr></thead><tbody id="to"></tbody></table></details></section></div>
+<section id="v-players" class="w" hidden><h2>主要玩家动态</h2><div class="f" id="fp"></div><table><colgroup><col style="width:14%"><col style="width:10%"><col style="width:43%"><col style="width:23%"><col style="width:10%"></colgroup><thead><tr><th>公司</th><th>信息日期</th><th>最新动态</th><th>融资及估值</th><th>来源</th></tr></thead><tbody id="tp"></tbody></table>
 <p class="note" id="cp"></p><h3>创业公司最近一轮估值（亿美元）</h3><div class="hb" id="val"></div><p class="note">仅列已披露具体估值的公司，部分为媒体口径，未经公司确认。</p></section>
-<section id="chain" class="w"><h2>三、产业链动态</h2><p class="note">只收录与RSI直接相关，或对RSI研发的成本、供给、需求有影响的动态。</p><div class="flow" id="flow"></div><div class="f" id="fc"></div><table><colgroup><col style="width:12%"><col style="width:9%"><col style="width:33%"><col style="width:17%"><col style="width:21%"><col style="width:8%"></colgroup><thead><tr><th>公司</th><th>日期</th><th>最新动态</th><th>关键数字</th><th>对RSI行业的意义</th><th>来源</th></tr></thead><tbody id="tc"></tbody></table>
+<section id="v-chain" class="w" hidden><h2>产业链动态</h2><p class="note">只收录与RSI直接相关，或对RSI研发的成本、供给、需求有影响的动态。</p><div class="flow" id="flow"></div><div class="f" id="fc"></div><table><colgroup><col style="width:12%"><col style="width:9%"><col style="width:33%"><col style="width:17%"><col style="width:21%"><col style="width:8%"></colgroup><thead><tr><th>公司</th><th>日期</th><th>最新动态</th><th>关键数字</th><th>对RSI行业的意义</th><th>来源</th></tr></thead><tbody id="tc"></tbody></table>
 <h3 style="margin-top:20px" id="ct"></h3><p class="lg"><span><i style="background:var(--blue)"></i>最低承诺或约数</span><span><i style="background:var(--gray)"></i>金额上限</span></p><div class="hb" id="cmp"></div><p class="note" id="cs"></p></section>
 </main>
 <footer class="w"><p>RSI（递归自我改进）指AI参与改进AI自身，并让改进后的AI继续推动下一轮改进。</p><p id="cov"></p><p>内容由AI根据公开信息每日检索整理，影响方向、可信度和意义为编者判断，可能有误，请以原始来源为准。不构成投资建议。</p></footer>
@@ -59,7 +60,7 @@ const T=d=>Date.parse(d+'T00:00:00Z'),now=T(meta.updated),md=d=>`${+d.slice(5,7)
 const nw=x=>x.added===meta.updated&&now-T(x.day)<=7*864e5?'<span class="nw">新</span>':'',S=x=>x.src.filter(s=>/^https?:\/\//.test(s[1])).map((s,i)=>`<a href="${E(s[1])}" target="_blank" rel="noopener" title="${E(s[0])}">[${i+1}]</a>`).join('');
 const st={n:'',q:'',p:'',c:''},ord=a=>a.slice().sort((x,y)=>x.day<y.day?1:x.day>y.day?-1:0);
 $('upd').textContent=`更新于${meta.updated.slice(0,4)}年${md(meta.updated)}`;$('head').textContent=meta.headline;$('pts').innerHTML=meta.points.map(p=>`<li>${B(p)}</li>`).join('');
-$('n1').textContent=items.length;$('n2').textContent=players.length;$('n3').textContent=chain.length;$('cov').textContent='信息覆盖：'+meta.coverage+(meta.gap||'');
+const recent=items.filter(i=>rec(i.day));$('n1').textContent=recent.length;$('n2').textContent=players.length;$('n3').textContent=chain.length;$('cov').textContent='信息覆盖：'+meta.coverage+(meta.gap||'');
 {const all=[...items,...players.filter(p=>!p.month_only),...chain],d=Array.from({length:30},(_,i)=>new Date(now-(29-i)*864e5).toISOString().slice(0,10)),n=d.map(x=>all.filter(a=>a.day===x).length),m=Math.max(1,...n);
 $('days').innerHTML=n.map((v,i)=>`<i class="${i===29?'t':''}" style="height:${v/m*82}%" title="${md(d[i])}：${v}条">${v?`<b>${v}</b>`:''}</i>`).join('');$('ax').innerHTML=[0,10,20,29].map(i=>`<span>${md(d[i])}</span>`).join('');$('dn').textContent='含行业消息、玩家和产业链三类，同一事件可能在多个板块出现。'}
 {const r=items.filter(i=>rec(i.day)),v=SEG.map(s=>DIR.map(k=>sum(r,i=>i.impact.filter(x=>x.seg===s&&x.dir===k).length))),m=Math.max(1,...v.map(x=>sum(x,y=>y)));
@@ -70,14 +71,16 @@ $('val').insertAdjacentHTML('beforebegin','<p class="lg"><span><i style="backgro
 const btn=(id,k,opts)=>{$(id).innerHTML=opts.map(([v,l,n])=>`<button type="button" data-v="${E(v)}" aria-pressed="${st[k]===v}">${E(l)}<span>${n}</span></button>`).join('')+(k==='n'?'<input id="q" type="search" aria-label="搜索消息" placeholder="搜索公司或关键词">':'');$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;for(const x of $(id).querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);R[k]()})};
 const PG=p=>p.kind==='大厂'?'大厂':String(p.route),R={
 n(){const q=st.q.trim().toLowerCase(),a=ord(items).filter(i=>(!st.n||i.cat===st.n)&&(!q||JSON.stringify([i.title,i.msg,i.interp,i.impact]).toLowerCase().includes(q)));
-$('tn').innerHTML=a.map(i=>`<tr id="n-${E(i.id)}"><td>${md(i.day)}</td><td>${nw(i)}<b class="t">${E(i.title)}</b><ul style="margin:3px 0 0;padding-inline-start:1.2em">${i.msg.map(m=>`<li>${B(m)}</li>`).join('')}</ul><p><b>解读：</b>${B(i.interp)}</p></td><td>${i.impact.map(x=>{const d=DIR.includes(x.dir)?x.dir:'分化';return`<span class="im"><i class="d${d}">${d}</i>${E(x.seg)}：${B(x.text)}</span>`}).join('')}</td><td data-l="可信度">${E(i.level)}<div class="s">${S(i)}</div></td></tr>`).join('');$('cn').textContent=a.length?`共${a.length}条，按事件日期从新到旧排列。`:'没有符合条件的消息，可以换个关键词或类别。'},
+const row=i=>`<tr id="n-${E(i.id)}"><td>${md(i.day)}</td><td>${nw(i)}<b class="t">${E(i.title)}</b><ul style="margin:3px 0 0;padding-inline-start:1.2em">${i.msg.map(m=>`<li>${B(m)}</li>`).join('')}</ul><p><b>解读：</b>${B(i.interp)}</p></td><td>${i.impact.map(x=>{const d=DIR.includes(x.dir)?x.dir:'分化';return`<span class="im"><i class="d${d}">${d}</i>${E(x.seg)}：${B(x.text)}</span>`}).join('')}</td><td data-l="可信度">${E(i.level)}<div class="s">${S(i)}</div></td></tr>`,show=q?a:a.filter(i=>rec(i.day)),old=q?[]:a.filter(i=>!rec(i.day));$('tn').innerHTML=show.map(row).join('');$('to').innerHTML=old.map(row).join('');$('old').hidden=!old.length;$('old').firstElementChild.textContent=`历史消息（${old.length}条，30天以前）`;$('cn').textContent=show.length?(q?`共找到${show.length}条，含历史消息。`:`近30天共${show.length}条，按事件日期从新到旧排列。`):q?'没有符合条件的消息，可以换个关键词或类别。':'近30天没有这一类消息。'},
 p(){const g=st.p?[st.p]:['大厂','1','2','3','4','5'];let h='',c=0;for(const k of g)for(const r of['海外','国内']){const a=ord(players.filter(p=>PG(p)===k&&p.region===r));if(!a.length)continue;c+=a.length;h+=`<tr class="g"><td colspan="5">${k==='大厂'?'大厂及模型公司':'创业公司：'+SEG[k-1]}（${r}）</td></tr>`+a.map(p=>`<tr><td class="n">${E(p.name)}</td><td>${p.month_only?`${p.day.slice(0,4)}年${+p.day.slice(5,7)}月`:p.day.slice(0,4)==='2026'||p.day.slice(0,4)===meta.updated.slice(0,4)?md(p.day):p.day}</td><td>${nw(p)}${B(p.latest)}</td><td data-l="融资及估值">${E(p.fund)}</td><td class="s" data-l="来源">${S(p)}</td></tr>`).join('')}
 $('tp').innerHTML=h;$('cp').textContent=`共${c}家。信息日期为该动态发生或被报道的日期；创业公司融资多为媒体口径。`},
 c(){let h='';for(const k of st.c?[st.c]:LINK){const a=ord(chain.filter(c=>c.link===k));if(a.length)h+=`<tr class="g"><td colspan="6">${k}</td></tr>`+a.map(c=>`<tr><td class="n">${E(c.name)}</td><td>${md(c.day)}</td><td>${nw(c)}${B(c.latest)}</td><td data-l="关键数字">${E(c.num)}</td><td data-l="意义"><b>${E(c.rel)}：</b>${B(c.mean)}</td><td class="s" data-l="来源">${S(c)}</td></tr>`).join('')}$('tc').innerHTML=h}};
-btn('fn','n',[['','全部',items.length],...[...new Set(items.map(i=>i.cat))].map(c=>[c,c,items.filter(i=>i.cat===c).length])]);
+btn('fn','n',[['','全部',recent.length],...[...new Set(items.map(i=>i.cat))].map(c=>[c,c,recent.filter(i=>i.cat===c).length])]);
 btn('fp','p',[['','全部',players.length],['大厂','大厂',players.filter(p=>PG(p)==='大厂').length],...SEG.map((s,i)=>[String(i+1),s,players.filter(p=>PG(p)===String(i+1)).length])]);
 btn('fc','c',[['','全部',chain.length],...LINK.map(l=>[l,l,chain.filter(c=>c.link===l).length])]);
 $('flow').innerHTML=LINK.map((l,i)=>(i===4?'<div class="r"><b>RSI研发</b>大厂与创业公司</div>':'')+`<div><b>${l}</b>${LD[i]}</div>`).join('');
 $('q').addEventListener('input',e=>{st.q=e.target.value;R.n()});R.n();R.p();R.c();
+const tabs=['news','players','chain'],go=v=>{if(!tabs.includes(v))v='news';for(const x of tabs)$('v-'+x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)};
+addEventListener('hashchange',()=>go(location.hash.slice(1)));go(location.hash.slice(1));
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:st.q}));hot?.ready?.(d=>{if(d?.q){st.q=$('q').value=d.q;R.n()}});
 }</script></body></html>
